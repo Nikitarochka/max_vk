@@ -1,0 +1,14 @@
+.git
+__pycache__/
+**/__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+backend/.venv
+bot/.venv
+application/node_modules
+application/dist
+bot/bot_state.db
+ngrok/
+ngrok.zip
+page_pngs/
