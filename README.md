@@ -166,13 +166,21 @@ python -m app.poller
 5. Сборка мини-приложения:
    ```
    cd /opt/max_bot/MAX_BOT/application
+   
    npm install
+   
    npm run build
+   
    sudo rm -rf /opt/max_bot/application/dist
+   
    sudo mkdir -p /opt/max_bot/application/dist
+   
    sudo cp -r dist/* /opt/max_bot/application/dist/
+   
    sudo chown -R www-data:www-data /opt/max_bot/application/dist
+   
    sudo chmod -R o+rX /opt/max_bot/application/dist
+   
    sudo chmod o+x /opt /opt/max_bot /opt/max_bot/application
    ```
    Права `www-data` + `o+rX` позволяют nginx читать файлы; не забудьте открыть доступ и на каталоги (`chmod o+x`), иначе Nginx получит `Permission denied`.
@@ -198,3 +206,6 @@ python -m app.poller
    - `curl -I https://socbotmax.ru/miniapp/` должен вернуть `200 OK`.
    - `journalctl -u maxbot-bot -n 20 --no-pager` показывает обработку запросов.
    - Мини-приложение доступно по ссылке и отвечает на `/api/v1` запросы.
+
+9. Если у вас белый экран при деплое, то вы не поменяли локальный хост на ваш URL.
+На сервере перейдите по application/.env например через nano и замените внутри файла ссылку на сайт актуальный.
