@@ -161,26 +161,18 @@ python -m app.poller
    ```
    cd backend
    python -m pip install -r requirements.txt
-  sudo systemctl restart maxbot-backend
+   sudo systemctl restart maxbot-backend
    ```
 5. Сборка мини-приложения:
    ```
    cd /opt/max_bot/MAX_BOT/application
-   
    npm install
-   
    npm run build
-   
-   sudo rm -rf /opt/max_bot/application/dist
-   
+   do rm -rf /opt/max_bot/application/dist
    sudo mkdir -p /opt/max_bot/application/dist
-   
    sudo cp -r dist/* /opt/max_bot/application/dist/
-   
    sudo chown -R www-data:www-data /opt/max_bot/application/dist
-   
    sudo chmod -R o+rX /opt/max_bot/application/dist
-   
    sudo chmod o+x /opt /opt/max_bot /opt/max_bot/application
    ```
    Права `www-data` + `o+rX` позволяют nginx читать файлы; не забудьте открыть доступ и на каталоги (`chmod o+x`), иначе Nginx получит `Permission denied`.
